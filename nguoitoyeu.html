@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi cậu, một điều nhỏ xíu 🐰🎀</title>
+    <meta name="description" content="Một góc nhỏ màu hồng dành riêng cho cậu.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+        :root {
+            --pink: #f7b6cf;
+            --pink2: #ffdce9;
+            --pink3: #fff1f6;
+            --rose: #d9789e;
+            --cream: #fffafc;
+            --text: #604a57;
+            --line: #f0c9d8;
+            --shadow: 0 18px 50px rgba(185, 105, 139, .15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: "Be Vietnam Pro", sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, #fff 0 55px, transparent 56px),
+                radial-gradient(circle at 90% 20%, #fff 0 40px, transparent 41px),
+                linear-gradient(135deg, #fff8fb, #ffeaf3 48%, #fff8fb);
+            overflow-x: hidden;
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .34;
+            background-image: radial-gradient(#e9a8c1 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: -1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: auto;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .hero-card {
+            width: min(760px, 94%);
+            padding: 54px 30px;
+            border: 2px solid #fff;
+            background: rgba(255, 255, 255, .73);
+            backdrop-filter: blur(12px);
+            border-radius: 38px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .ribbon {
+            font-size: 46px;
+            letter-spacing: 8px;
+            animation: bob 2.5s ease-in-out infinite;
+        }
+
+        .bunny {
+            font-size: 72px;
+            line-height: 1;
+            margin: 8px 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Quicksand", sans-serif;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 72px);
+            margin: 12px 0;
+            color: #9f5979;
+        }
+
+        h2 {
+            font-size: clamp(28px, 5vw, 43px);
+            margin: 0 0 12px;
+            color: #9f5979;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 23px;
+            background: #df8fb0;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(191, 93, 132, .2);
+            transition: .2s transform, .2s box-shadow;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(191, 93, 132, .28);
+        }
+
+        .btn.soft {
+            background: white;
+            color: #a65f7e;
+            border: 1px solid var(--line);
+        }
+
+        .scroll {
+            margin-top: 25px;
+            font-size: 13px;
+            opacity: .7;
+        }
+
+        .decor {
+            position: absolute;
+            font-size: 34px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .d1 {
+            left: 4%;
+            top: 15%;
+        }
+
+        .d2 {
+            right: 6%;
+            top: 22%;
+            animation-delay: 1s;
+        }
+
+        .d3 {
+            left: 10%;
+            bottom: 14%;
+            animation-delay: 2s;
+        }
+
+        .d4 {
+            right: 11%;
+            bottom: 10%;
+            animation-delay: 3s;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-head p {
+            line-height: 1.8;
+            margin: auto;
+            max-width: 680px;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .qcard {
+            background: rgba(255, 255, 255, .82);
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .qnum {
+            font-size: 13px;
+            color: #b36b88;
+            font-weight: 700;
+        }
+
+        .qcard h3 {
+            font-size: 22px;
+            margin: 8px 0 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .option {
+            border: 1px solid #efc8d8;
+            background: #fff7fa;
+            color: #795665;
+            padding: 10px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .option:hover,
+        .option.selected {
+            background: #f5bfd4;
+            border-color: #e8a2bd;
+            color: #633e50;
+        }
+
+        .answer {
+            margin-top: 14px;
+            min-height: 22px;
+            font-size: 14px;
+            color: #a05f7c;
+            font-weight: 600;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .photo {
+            background: #fff;
+            padding: 9px 9px 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(130, 80, 100, .13);
+            transform: rotate(var(--r));
+            transition: .25s;
+        }
+
+        .photo:hover {
+            transform: rotate(0) translateY(-5px);
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .photo figcaption {
+            font-family: "Quicksand";
+            font-weight: 700;
+            text-align: center;
+            margin-top: 10px;
+            color: #966078;
+        }
+
+        .letter-wrap {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .note {
+            background: #fffdf8;
+            border: 1px solid #efd9ca;
+            border-radius: 25px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .note:before {
+            content: "🎀";
+            position: absolute;
+            right: 22px;
+            top: -18px;
+            font-size: 38px;
+        }
+
+        .note p {
+            line-height: 2;
+            margin: 0 0 14px;
+        }
+
+        .note .sign {
+            font-family: "Quicksand";
+            font-size: 20px;
+            color: #9f5979;
+            text-align: right;
+        }
+
+        .promise {
+            background: linear-gradient(145deg, #fff, #ffe6f0);
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .promise .big {
+            font-size: 60px;
+        }
+
+        .timeline {
+            margin-top: 20px;
+            border-left: 3px dashed #e7a8c1;
+            padding-left: 22px;
+        }
+
+        .timeline div {
+            margin: 18px 0;
+        }
+
+        .timeline strong {
+            color: #9c5b78;
+        }
+
+        .final {
+            text-align: center;
+        }
+
+        .final-card {
+            background: rgba(255, 255, 255, .8);
+            border: 1px solid var(--line);
+            border-radius: 34px;
+            padding: 48px 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .secret {
+            display: none;
+            margin-top: 25px;
+            text-align: left;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .secret.show {
+            display: block;
+            animation: appear .5s ease;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 0 55px;
+            font-size: 13px;
+            opacity: .7;
+        }
+
+        #petals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .petal {
+            position: absolute;
+            top: -30px;
+            animation: fall linear forwards;
+            opacity: .75;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: .1;
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media(max-width:750px) {
+            section {
+                padding: 65px 0;
+            }
+
+            .hero-card {
+                padding: 42px 20px;
+            }
+
+            .question-grid,
+            .letter-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .photo img {
+                height: 240px;
+            }
+
+            .d1,
+            .d2 {
+                display: none;
+            }
+        }
+
+        @media(max-width:480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .photo img {
+                height: 330px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="petals"></div>
+
+    <header class="hero">
+        <div class="decor d1">🎀</div>
+        <div class="decor d2">🐰</div>
+        <div class="decor d3">🌸</div>
+        <div class="decor d4">♡</div>
+        <div class="hero-card">
+            <div class="ribbon">୨୧</div>
+            <div class="bunny">🐰</div>
+            <div style="font-size:14px;letter-spacing:2px;color:#b16b87">MỘT GÓC NHỎ DÀNH CHO CẬU</div>
+            <h1>Này, cậu...</h1>
+            <p class="subtitle">
+                Tớ làm cái web nhỏ xíu này vì có vài điều tớ muốn nói với cậu.
+                Không cần phải trả lời ngay đâu. Cứ từ từ xem hết nhé. 🌷
+            </p>
+            <a class="btn" href="#questions">Bắt đầu xem nè 🐰</a>
+            <div class="scroll">cuộn xuống một chút ↓</div>
+        </div>
+    </header>
+
+    <section id="questions">
+        <div class="container">
+            <div class="section-head">
+                <h2>Mấy câu hỏi nhỏ dành cho cậu</h2>
+                <p>Có câu trả lời bằng lời, có câu chỉ cần chọn một cái cậu thấy đúng nhất. Tớ chỉ muốn hiểu cậu thêm
+                    một chút.</p>
+            </div>
+            <div class="question-grid">
+                <article class="qcard">
+                    <div class="qnum">01 · em an com chua </div>
+                    <h3>Nếu được chọn một món ăn đầu tiên ăn cùng tớ khi tớ ở Hà Nội, cậu chọn gì?</h3>
+                    <div class="options">
+                        <button class="option">🍗 Gà rán</button>
+                        <button class="option">🍜 Món khác (là tớ)</button>
+                        <button class="option">🍰 Đồ ngọt</button>
+                        <button class="option">🐮 1 con boooo</button>
+                    </div>
+                    <div class="answer"></div>
+                </article>
+                <article class="qcard">
+                    <div class="qnum">02 · đố cậu biết tớ thich gì ở cậu</div>
+                    <h3>Cậu thích góc nào nhất trong những điều tớ biết về cậu?</h3>
+                    <div class="options">
+                        <button class="option">🎨 Vẽ vời</button>
+                        <button class="option">🐰 Đồ cute</button>
+                        <button class="option">📒 Những thứ cậu tự làm</button>
+                        <button class="option">🐮2 con boooo</button>
+                        <button class="option">🎀dễ thươnggggg</button>
+                        <button class="option">🤝chịu khó, học giỏi,quá đáng yêu</button>
+                        <button class="option">tất cả những điều đó</button>
+                    </div>
+                    <div class="answer"></div>
+                </article>
+                <article class="qcard">
+                    <div class="qnum">03 ·hmmm, là gì taaaa, à tớ yêu cậuuuuuuuuu</div>
+                    <h3>Cậu muốn tớ làm gì để cậu cảm thấy thoải mái và tin tưởng hơn?</h3>
+                    <div class="options">
+                        <button class="option">🤝 Cứ để thời gian trả lời</button>
+                        <button class="option">💬 Nói chuyện thật lòng hơn</button>
+                        <button class="option">🐮 mình cùng làm con boooo</button>
+                        <button class="option">🌷 Cả 3</button>
+                    </div>
+                    <div class="answer"></div>
+                </article>
+                <article class="qcard">
+                    <div class="qnum">04 · một lời hứa nhỏ</div>
+                    <h3>Năm sau nếu có dịp gặp nhau ở Hà Nội,cminh sẽ làaaaa j </h3>
+                    <div class="options">
+                        <button class="option">🐰 vk chồng</button>
+                        <button class="option">🎀 ông xã húi, bà xã húi</button>
+                        <button class="option">🌸 là con khỉ đột và 1 con thỏ</button>
+                        <button class="option">🐮1 con boooo thông minh và 1 con bò đần độn(tớ)</button>
+                    </div>
+                    <div class="answer"></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-head">
+                <h2>đây là người mà tớ yêu nhất quả đấtttttttt 📷</h2>
+                <p> ai mà dthw quá taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+            </div>
+            <div class="gallery">
+                <figure class="photo" style="--r:-2deg"><img src="Pictures/2.jpeg" alt="Photo 2">
+                    <figcaption>dthw ghê í, tớ ko đợi dc ngày đc cậu kí lên áo đâuuuu</figcaption>
+                </figure>
+                <figure class="photo" style="--r:2deg"><img src="Pictures/10.jpeg" alt="Photo 10">
+                    <figcaption>tở yêu tóc của cậu:3333,lúc nào cũng thấy cậu thật dthw</figcaption>
+                </figure>
+                <figure class="photo" style="--r:-1deg"><img src="Pictures/1.jpeg" alt="Photo 1">
+                    <figcaption>'ước j mình là mimi :>'</figcaption>
+                </figure>
+                <figure class="photo" style="--r:2deg"><img src="Pictures/3.jpeg" alt="Photo 3">
+                    <figcaption>mốt cóa tiền chắc tớ sẽ mua cho cậu tỉ núi màu cho cậu hãi nhé:3</figcaption>
+                </figure>
+                <figure class="photo" style="--r:-3deg"><img src="Pictures/4.jpeg" alt="Photo 4">
+                    <figcaption>đồ dthw,tớ ko chịu nổi đâuuuuuu</figcaption>
+                </figure>
+                <figure class="photo" style="--r:1deg"><img src="Pictures/5.jpeg" alt="Photo 5">
+                    <figcaption>tấm này đáng yêu ác, như kiểu ma thuật đen é Blehhhh </figcaption>
+                </figure>
+                <figure class="photo" style="--r:-2deg"><img src="Pictures/8.jpeg" alt="Photo 8">
+                    <figcaption>cảm ơn cậu vì món quàaaaaa siu thích lunnnn</figcaption>
+                </figure>
+                <figure class="photo" style="--r:2deg"><img src="Pictures/9.jpeg" alt="Photo 9">
+                    <figcaption>cute quá hog nỡ cất lunnnn</figcaption>
+                </figure>
+                <figure class="photo" style="--r:-1deg"><img src="Pictures/7.jpeg" alt="Photo 7">
+                    <figcaption>'🌷'</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-head">
+                <h2> Sau này tớ lên Hà Nội 🌷</h2>
+                <p> có nhiều thứ tớ muốn làm cùng với cậu mà ko thể kể hết được nên tớ liệt kê ra nhaaaaaaaaaaaaaa</p>
+            </div>
+            <div class="letter-wrap">
+                <div class="promise">
+                    <div class="big">🏙️🍗🐰</div>
+                    <h3>Một ngày nào đó ở Hà Nội </h3>
+                    <h6> với cậu hihi </h6>
+                    <div class="timeline">
+                        <div><strong>01.</strong> Gặp nhau.</div>
+                        <div><strong>02.</strong> Đi ăn một món thật ngon.</div>
+                        <div><strong>03.</strong> Ngồi kể cho nhau nghe thật nhiều chuyện.</div>
+                        <div><strong>04.</strong> Rồi cười vì mấy chuyện chẳng đâu vào đâu.</div>
+                    </div>
+                </div>
+                <div class="note">
+                    <p>Gửi ebe nglinhh cua dhiennn( mốt ko biết phải cả mik hog nx:>),</p>
+                    <p>
+                        Tớ không biết sau này mọi thứ sẽ thay đổi như thế nào. Có thể chúng mình sẽ bận hơn,
+                        cậu đi theo con đường của cậu, tớ đi theo con đường của tớ
+                    </p>
+                    <p>
+                        Nhưng tớ vẫn muốn cậu biết rằng tớ thật sự trân trọng những cuộc trò chuyện,
+                        những điều cậu kể, những thứ cậu thích, và cả những phần cậu chưa dễ dàng chia sẻ.
+                    </p>
+                    <p>
+                        Tớ biết niềm tin không phải thứ có thể xin một lần là có ngay.
+                        Nếu cậu chưa hoàn toàn tin tớ thì cũng không sao cả. Tớ không muốn ép cậu phải tin.
+                        Tớ chỉ muốn dùng thời gian và cách tớ đối xử với cậu để cậu tự cảm nhận.
+                    </p>
+                    <p>
+                        Điều tớ muốn làm sau khi lên Hà Nội là được gặp cậu và ôm cậu một cái đầy tình cảm, sau 1 năm cả
+                        2 đứa đợi chờ nhau
+                    </p>
+                    <p>Cảm ơn cậu vì đã xuất hiện trong cuộc đời tớ, tớ rất yêu cậu, yêu nhiều lắm, tớ yêu cậu và con
+                        người trong cậu</p>
+                    <p>tớ thương cậu rất nhiều, tớ luôn muốn khoảng cách gặp nhau ngày càng rút ngắn lại </p>
+                    <p>ban đầu tớ có hơi tự ti vì cậu tuyệt vời đến nhường nào lại chọn tớ, điều đó khiến tớ vui lắm,
+                        tớ sẽ cố gắng thành người mà cậu có thể tin tưởng và trông cậy khi gần</p>
+                    <div class="sign">— từ người yêu cậu nhất, gửi "mptgnbdxk" 🎀</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final">
+        <div class="container">
+            <div class="final-card">
+                <div style="font-size:55px">🐰🎀🌸</div>
+                <h2>Cuối cùng, tớ chỉ muốn nói...</h2>
+                <p style="line-height:2;max-width:650px;margin:0 auto">
+                    tớ luôn yêu cậu, rất và rất yêu cậu,tớ sợ xa cậu lắm,nếu có 1 điều ước, tớ ước rằng tớ sẽ là người
+                    dc ở bên che chở, lắng nghe,
+                    yêu cậu bằng tất cả những gì tớ có,đội vợ lên đầu là nghề của tớ ko phải công an hihi
+                </p>
+                <button class="btn" style="margin-top:22px"
+                    onclick="document.querySelector('.secret').classList.toggle('show')">
+                    Mở chiếc nơ cuối cùng 🎀
+                </button>
+                <div class="secret note">
+                    <p><b>P.S.</b> giả dụ thôi nhé xddddd... nếu sau này 2 đứa có con, con trai thì nên đặt tên gì, và
+                        con gái nên đặt tên gì nhở???? meeeee hỏi xong ngại điên íiiiiiiiiii 🤨</p>
+                    <p style="font-family:Quicksand;font-size:25px;color:#a45f7d;text-align:center">
+                        “tớ sẽ đặt bdanh là con bo va con deeeeeeeee nheee”
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        1h38 A.m 29/8/2026 🐰
+    </footer>
+
+    <script>
+        // Danh sách phản hồi riêng cho từng lựa chọn của 4 câu hỏi
+        const responses = {
+            // Câu 01
+            "🍗 Gà rán": "tớ thích ăn lắm, mà KFC tớ chx ăn bao h , tớ nghĩ nó nhỏ ai dè là nhìu miếng 🍗✨",
+            "🍜 Món khác (là tớ)": "cậu bạo thế.... tớ tớ ngại lắm à nghen...tớ là của cậu hết !",
+            "🍰 Đồ ngọt": "Dẫn tớ đi ăn bánh ngọt, uống trà sữa là mốt tớ lên tạ rưỡi là ôm khum có nổi âu haaa!",
+            "🐮 1 con boooo": " mumu!",
+
+            // Câu 02
+            "🎨 Vẽ vời": "nghi vấn dùng ma thuật đen chứ lần đầu gặp mà càng khen tranh càng yêu luôn artist thì dở=))))))🎨",
+            "🐰 Đồ cute": "Cậu thích đồ dthw nên tớ mới biến góc nhỏ này thành thỏ với nơ cho cậu nè 🐰🎀",
+            "📒 Những thứ cậu tự làm": "uồi!tớ xem trên tiktok mấy món handmade haikyu mà đẹp dã man con ngan",
+            "🐮2 con boooo": "mốt sinh ra 1 đàn bò đột biến thống trị thế giới mumumu 🐮",
+            "🎀dễ thươnggggg": "Cậu dễ thương số 2 thì không ai số 1 hết trơn á 🎀✨",
+            "🤝chịu khó, học giỏi,quá đáng yêu": "Cậu hoàn hảo trong mắt tớ lắm luôn, tớ tự hào về cậu cực kỳ 🌸",
+            "tất cả những điều đó": "Chuan nhu Le Duan! Mọi thứ thuộc về cậu tớ đều yêu thích hết tất cả( kể cả cọng lông chân hay con j đó bên trong cậu) 💖",
+
+            // Câu 03
+            "🤝 Cứ để thời gian trả lời": "tgian là vàng là bạc, mà cậu là cục phản vật chất r còn j nx ⏳",
+            "💬 Nói chuyện thật lòng hơn": "chỉ cần thí chủ thả react buồn hay là nhắn tin cứng ngắc,tớ đã biết phải làm gì 💬💗",
+            "🐮 mình cùng làm con boooo": "bò phát triển cấp số nhân let's gooooo🐮✨",
+            "🌷 Cả 3": "Tớ sẽ thực hiện cả 3 điều này để cậu luôn cảm thấy an tâm nhất bên tớ(kể cả lâu đài xe tăng máy bay ak47 đều là chuyện nhỏ hehe) 🌷",
+
+            // Câu 04
+            "🐰 vk chồng": "vk ơi anh đóiiiiiiiiiiiiiiiiii!",
+            "🎀 ông xã húi, bà xã húi": "bà xã húiiiiiiiiiiiiii i'm hungry right now🎀",
+            "🌸 là con khỉ đột và 1 con thỏ": "thỏ ơi khỉ đói lắmmmmmmmm🐒🐰",
+            "🐮1 con boooo thông minh và 1 con bò đần độn(tớ)": "Hihi tớ nguyện làm con bò đần độn để được cậu thương trọn đời 🐮💖"
+        };
+
+        // Lắng nghe sự kiện click trên từng câu hỏi
+        document.querySelectorAll('.qcard').forEach(card => {
+            const buttons = card.querySelectorAll('.option');
+            const answer = card.querySelector('.answer');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Xóa hiệu ứng đã chọn cũ
+                    buttons.forEach(b => b.classList.remove('selected'));
+                    // Đánh dấu nút được chọn
+                    btn.classList.add('selected');
+
+                    // Lấy chữ trên nút bấm
+                    const optionText = btn.textContent.trim();
+
+                    // Hiển thị câu trả lời với hiệu ứng mượt
+                    answer.style.opacity = '0';
+                    setTimeout(() => {
+                        answer.textContent = responses[optionText] || "Tớ yêu cậu lắm lắm! 🌷";
+                        answer.style.opacity = '1';
+                        answer.style.transition = 'opacity 0.3s ease';
+                    }, 150);
+                });
+            });
+        });
+
+        // Hiệu ứng hoa rơi
+        const petals = document.getElementById('petals');
+        const symbols = ['♡', '🌸', '🎀', '✦', '🐰'];
+        function drop() {
+            const el = document.createElement('span');
+            el.className = 'petal';
+            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (12 + Math.random() * 18) + 'px';
+            el.style.animationDuration = (5 + Math.random() * 5) + 's';
+            petals.appendChild(el);
+            setTimeout(() => el.remove(), 10000);
+        }
+        setInterval(drop, 900);
+    </script>
+</body>
+
+</html>
